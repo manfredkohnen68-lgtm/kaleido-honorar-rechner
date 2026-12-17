@@ -882,9 +882,39 @@
       }
     };
 
-    const KNOWN_DEC_INDEX = { 2024: 133.73, 2025: 136.69 };
+    const KNOWN_DEC_INDEX = { 2023: 129.53, 2024: 133.73, 2025: 136.69 };
     const PREVIEW_NOV_2026 = 142.90;
-    const STORAGE_KEY = 'kaleido_honorar_indexrechner_v1';
+    const STORAGE_KEY = 'kaleido_honorar_indexrechner_v2';
+
+    const DEFAULT_HISTORY = [
+      {
+        year: 2024,
+        mode: 'basis',
+        idxPrev: null,
+        idxCurr: 129.53,
+        pct: 0,
+        fees: { facharzt: 86.00, allgemein: 80.00, orthoptist: 70.00 },
+        savedAt: '2024-01-01T00:00:00.000Z'
+      },
+      {
+        year: 2025,
+        mode: 'statbel',
+        idxPrev: 129.53,
+        idxCurr: 133.73,
+        pct: ((133.73 / 129.53) - 1) * 100,
+        fees: { facharzt: 91.89, allgemein: 85.69, orthoptist: 75.37 },
+        savedAt: '2025-01-01T00:00:00.000Z'
+      },
+      {
+        year: 2026,
+        mode: 'statbel',
+        idxPrev: 133.73,
+        idxCurr: 136.69,
+        pct: ((136.69 / 133.73) - 1) * 100,
+        fees: { facharzt: 96.99, allgemein: 90.65, orthoptist: 80.10 },
+        savedAt: '2026-01-01T00:00:00.000Z'
+      }
+    ];
 
     let state = {
       targetYear: 2027,
@@ -893,8 +923,8 @@
       idxPrev: 136.69,
       idxCurr: 142.90,
       directPct: 4.54,
-      prevFees: { facharzt: 97.00, allgemein: 91.00, orthoptist: 81.00 },
-      history: []
+      prevFees: { facharzt: 96.99, allgemein: 90.65, orthoptist: 80.10 },
+      history: DEFAULT_HISTORY.map(h => ({ ...h, fees: { ...h.fees } }))
     };
 
     try {
@@ -1148,14 +1178,17 @@
           <tbody>
       `;
       sorted.forEach(item => {
-        const idxLabel = item.mode === 'statbel'
-          ? `${fmtNum(item.idxPrev, 2)} → ${fmtNum(item.idxCurr, 2)}`
-          : 'Direkt %';
+        const idxLabel = item.mode === 'basis'
+          ? `Basisjahr (Dez. 2023: ${fmtNum(item.idxCurr, 2)})`
+          : item.mode === 'statbel'
+            ? `${fmtNum(item.idxPrev, 2)} → ${fmtNum(item.idxCurr, 2)}`
+            : 'Direkt %';
+        const pctLabel = item.mode === 'basis' ? 'Startwert' : fmtPct(item.pct);
         html += `
           <tr>
             <td style="font-family:inherit;font-weight:700;">01.01.${item.year}</td>
             <td class="num meta-note">${idxLabel}</td>
-            <td class="num">${fmtPct(item.pct)}</td>
+            <td class="num">${pctLabel}</td>
             <td class="num" style="font-weight:700;">${fmtEur(item.fees.facharzt)}</td>
             <td class="num" style="font-weight:700;">${fmtEur(item.fees.allgemein)}</td>
             <td class="num" style="font-weight:700;">${fmtEur(item.fees.orthoptist)}</td>
