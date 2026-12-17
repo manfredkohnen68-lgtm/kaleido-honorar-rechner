@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honorar- &amp; Indexrechner – Kaleido Ostbelgien</title>
+  <meta name="description" content="Jährlicher Honorar- und Indexrechner für medizinische Fachkräfte bei Kaleido Ostbelgien (Statbel Gesundheitsindex Basis 2013)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-size='32' font-weight='700'%3E€%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f5f4;
+      --border: #d8e1e8;
+      --text: #16222c;
+      --muted: #556575;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --primary-fg: #ffffff;
+      --badge-bg: #e6f4f1;
+      --badge-fg: #0b5d56;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-fg: #92400e;
+      --danger: #dc2626;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+    }
+
+    .meta-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    button, .btn-link, .file-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-secondary, .file-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover, .file-btn:hover {
+      background: var(--surface-soft);
+      border-color: #b8c7d4;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-link {
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      border: 1px solid #bfe3dc;
+      font-size: 12px;
+      padding: 7px 12px;
+      white-space: nowrap;
+    }
+    .btn-link:hover { opacity: 0.9; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    .tab-btn:hover { background: var(--surface-soft); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Banner */
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .banner strong { color: var(--warn-fg); }
+    .banner p { margin: 2px 0 0; color: #78350f; }
+
+    /* Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    .segmented button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    select, input[type="number"] {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    select:focus, input[type="number"]:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--primary);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 3-col Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .field-box label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .field-box input[type="number"] {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .kpi-box {
+      background: var(--surface-soft);
+      border: 1px solid #bfe3dc;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .num { text-align: right; white-space: nowrap; }
+    .result-cell {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .fee-input {
+      width: 96px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Details / Breakdown */
+    details {
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .breakdown {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .breakdown strong { color: var(--text); }
+
+    /* Save row */
+    .save-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      border: 1px solid #bfe3dc;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Help Steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .example-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hidden { display: none !important; }
+    .span-2 { grid-column: span 2; }
+    @media (max-width: 720px) { .span-2 { grid-column: span 1; } }
+
+    .text-danger { color: var(--danger); background: none; border: none; padding: 4px 6px; font-size: 12px; }
+    .text-danger:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div>
+        <div class="badge-row">
+          <span class="badge">Kaleido Ostbelgien</span>
+          <span class="meta-note">Statbel Gesundheitsindex · Basis 2013 = 100</span>
+        </div>
+        <h1>Honorar- &amp; Indexrechner</h1>
+        <p class="subtitle">
+          Jährliche Berechnung zum 1. Januar aus Stufenerhöhung &amp; belgischer Indexierung (EUR/Std., ohne Fahrtkosten)
+        </p>
+      </div>
+      <div class="header-actions no-print">
+        <button id="btn-csv" type="button" class="btn-secondary">CSV-Export (Excel)</button>
+        <button id="btn-print" type="button" class="btn-secondary">Drucken / PDF</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs no-print" role="tablist" aria-label="Bereiche">
+      <button type="button" role="tab" data-tab="rechner" aria-selected="true" class="tab-btn active">
+        1. Jahres-Rechner
+      </button>
+      <button type="button" role="tab" data-tab="plan" aria-selected="false" class="tab-btn">
+        2. Stufenplan &amp; Verlauf
+      </button>
+      <button type="button" role="tab" data-tab="hilfe" aria-selected="false" class="tab-btn">
+        3. Hilfe &amp; Anleitung
+      </button>
+    </nav>
+
+    <!-- ================= TAB 1: JAHRES-RECHNER ================= -->
+    <section id="panel-rechner" class="tab-panel">
+
+      <div id="dec2026-banner" class="banner">
+        <div>
+          <strong>Hinweis zu Dezember 2026:</strong>
+          <p>
+            Statbel veröffentlicht den endgültigen Wert für <strong>Dezember 2026</strong> am vorletzten Werktag im Dezember (ca. 29./30.12.2026). Als Vorschau ist der offizielle Wert für <strong>November 2026 (142,90)</strong> eingetragen – einfach überschreiben, sobald Dezember 2026 erscheint.
+          </p>
+        </div>
+        <a href="https://statbel.fgov.be/fr/themes/prix-la-consommation/index-search" target="_blank" rel="noopener noreferrer" class="btn-link no-print">
+          Statbel öffnen ↗
+        </a>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Schritt 1: Zieljahr &amp; Statbel-Index festlegen</h2>
+            <p class="card-desc">Gültig ab 1. Januar des gewählten Jahres</p>
+          </div>
+          <div class="no-print" style="display:flex;align-items:center;gap:8px;">
+            <label for="target-year" class="meta-note" style="font-weight:600;">Zieljahr:</label>
+            <select id="target-year" style="font-weight:700;">
+              <option value="2027" selected>ab 01.01.2027</option>
+              <option value="2028">ab 01.01.2028</option>
+              <option value="2029">ab 01.01.2029</option>
+              <option value="2030">ab 01.01.2030</option>
+              <option value="2031">ab 01.01.2031</option>
+              <option value="2032">ab 01.01.2032</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-row no-print">
+          <div class="segmented">
+            <button type="button" id="mode-statbel" class="active">Statbel-Indexwerte (Standard)</button>
+            <button type="button" id="mode-percent">Prozentsatz direkt (%)</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="rounding-mode" class="meta-note">Rundung:</label>
+            <select id="rounding-mode" style="font-size:12px;padding:5px 8px;">
+              <option value="0.01" selected>Auf Cent (0,01 €)</option>
+              <option value="0.05">Auf 5 Cent (0,05 €)</option>
+              <option value="1">Auf volle Euro (1,00 €)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div id="statbel-inputs-old" class="field-box">
+            <label for="idx-prev">Alter Index: <strong id="lbl-idx-prev" style="color:var(--text);">Dezember 2025</strong></label>
+            <input id="idx-prev" type="number" step="0.01" min="1" value="136.69" class="mono" />
+            <div class="field-hint">Gesundheitsindex Basis 2013</div>
+          </div>
+
+          <div id="statbel-inputs-new" class="field-box">
+            <label for="idx-curr">Neuer Index: <strong id="lbl-idx-curr" style="color:var(--text);">Dezember 2026</strong></label>
+            <input id="idx-curr" type="number" step="0.01" min="1" value="142.90" class="mono" />
+            <div id="idx-curr-hint" class="field-hint">Vorschau: Nov. 2026 (142,90)</div>
+          </div>
+
+          <div id="percent-input-wrap" class="field-box span-2 hidden">
+            <label for="direct-pct">Jährliche Indexierung in Prozent (%)</label>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+              <input id="direct-pct" type="number" step="0.01" value="4.54" class="mono" style="max-width:160px;margin-top:0;" />
+              <span style="font-weight:700;">%</span>
+            </div>
+            <div class="field-hint">Für schnelle Simulationen. Für die offizielle Abrechnung empfehlen wir die Statbel-Indexwerte.</div>
+          </div>
+
+          <div class="kpi-box">
+            <span style="font-size:12px;font-weight:600;color:var(--badge-fg);">Berechnete Indexierung</span>
+            <div>
+              <div id="kpi-pct" class="kpi-value mono">+4,54 %</div>
+              <div id="kpi-factor" class="meta-note mono">Faktor: × 1,045431</div>
+            </div>
+            <div id="kpi-formula-mini" class="meta-note mono" style="margin-top:6px;">142,90 ÷ 136,69</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Schritt 2: Honorare <span id="lbl-calc-title">ab 01.01.2027</span></h2>
+            <p class="card-desc">
+              Tragen Sie links die aktuellen Honorare aus <span id="lbl-prev-year-text">2026</span> ein – alles andere wird sofort berechnet.
+            </p>
+          </div>
+          <button id="btn-load-base" type="button" class="btn-secondary no-print" style="font-size:12px;padding:6px 10px;">
+            Basistabelle laden
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Berufsgruppe</th>
+                <th>Aktuell (<span class="prev-year-span">2026</span>)</th>
+                <th class="num">+ Stufenerhöhung</th>
+                <th class="num">= Zwischensumme</th>
+                <th class="num">+ Index (<span id="th-pct">+4,54 %</span>)</th>
+                <th class="num" style="color:var(--text);">Neu ab 01.01.<span class="target-year-span">2027</span></th>
+              </tr>
+            </thead>
+            <tbody id="calc-tbody"></tbody>
+          </table>
+        </div>
+
+        <details>
+          <summary>Exakten Rechenweg anzeigen (zur Kontrolle &amp; Dokumentation)</summary>
+          <div id="breakdown-list" class="breakdown mono"></div>
+        </details>
+
+        <div class="save-row no-print">
+          <span class="meta-note" style="max-width:560px;">
+            Sobald die endgültige Dezember-Zahl feststeht, klicken Sie auf „Speichern“: Das Tool merkt sich den Abschluss in diesem Browser und übernimmt die neuen Beträge automatisch für das Folgejahr.
+          </span>
+          <button id="btn-save-year" type="button" class="btn-primary">
+            Jahr <span class="target-year-span">2027</span> speichern &amp; übernehmen
+          </button>
+        </div>
+        <div id="save-toast" class="toast hidden"></div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 2: STUFENPLAN & VERLAUF ================= -->
+    <section id="panel-plan" class="tab-panel hidden">
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Vereinbarte Stufenerhöhung (Basistabelle 2024–2029)</h2>
+            <p class="card-desc">Honorar in EUR/Std. (ohne Fahrtkosten) – schrittweise Erhöhung während 5 Jahren</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="mono">
+            <thead>
+              <tr>
+                <th style="font-family:inherit;">Berufsgruppe</th>
+                <th class="num">ab 1.1.2024</th>
+                <th class="num">ab 1.1.2025</th>
+                <th class="num">ab 1.1.2026</th>
+                <th class="num">ab 1.1.2027</th>
+                <th class="num">ab 1.1.2028</th>
+                <th class="num">ab 1.1.2029</th>
+                <th class="num">ab 2030+</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family:inherit;font-weight:700;">Facharzt</td>
+                <td class="num">86,00 €</td>
+                <td class="num">89,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">92,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">95,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">98,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num" style="font-weight:700;">100,00 € <span style="color:var(--warn-fg);font-size:12px;">(+2)</span></td>
+                <td class="num meta-note">+0,00 €</td>
+              </tr>
+              <tr>
+                <td style="font-family:inherit;font-weight:700;">Allgemeinmediziner</td>
+                <td class="num">80,00 €</td>
+                <td class="num">83,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">86,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">89,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">92,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">95,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num meta-note">+0,00 €</td>
+              </tr>
+              <tr>
+                <td style="font-family:inherit;font-weight:700;">Orthoptist / Optometrist</td>
+                <td class="num">70,00 €</td>
+                <td class="num">73,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">76,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">79,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">82,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num">85,00 € <span class="meta-note">(+3)</span></td>
+                <td class="num meta-note">+0,00 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta-note" style="margin-top:12px;">
+          <strong>Hinweis zu 2029:</strong> Beim Facharzt beträgt der letzte Schritt von 2028 auf 2029 genau <strong>+2,00 €</strong> (von 98 € auf 100 €), bei Allgemeinmediziner und Orthoptist/Optometrist jeweils <strong>+3,00 €</strong>. Ab 2030 erfolgt nur noch die Indexierung.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Budget-Vorschau (4 Jahre)</h2>
+            <p class="card-desc">Unverbindliche Hochrechnung auf Basis Ihrer aktuellen Eingaben</p>
+          </div>
+          <label class="no-print" style="display:flex;align-items:center;gap:8px;font-size:13px;">
+            <span class="meta-note">Geschätzte Inflation Folgejahre:</span>
+            <input id="sim-inflation" type="range" min="0" max="6" step="0.5" value="2.0" style="width:100px;accent-color:var(--primary);" />
+            <span id="sim-inflation-val" class="mono" style="font-weight:700;min-width:44px;text-align:right;">2,0 %</span>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table class="mono">
+            <thead>
+              <tr>
+                <th style="font-family:inherit;">Jahr</th>
+                <th class="num">Indexierung</th>
+                <th class="num">Facharzt</th>
+                <th class="num">Allgemeinmediziner</th>
+                <th class="num">Orthoptist / Optometrist</th>
+              </tr>
+            </thead>
+            <tbody id="sim-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Gespeicherter Jahresverlauf</h2>
+            <p class="card-desc">Lokal im Browser gespeichert – über „Backup speichern“ mit Kolleg:innen teilbar</p>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;">
+            <button id="btn-export-json" type="button" class="btn-secondary" style="font-size:12px;padding:6px 10px;">Backup speichern</button>
+            <label class="file-btn" style="font-size:12px;padding:6px 10px;">
+              Backup laden
+              <input id="input-import-json" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div id="history-container" class="table-wrap"></div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 3: HILFE & ANLEITUNG ================= -->
+    <section id="panel-hilfe" class="tab-panel hidden">
+
+      <div class="card">
+        <h2 class="card-title" style="font-size:18px;margin-bottom:8px;">Ganz einfach erklärt: Wie wird jedes Jahr gerechnet?</h2>
+        <p class="card-desc" style="font-size:14px;margin-bottom:14px;">
+          Jedes Jahr zum <strong>1. Januar</strong> werden die Stundenhonorare unserer medizinischen Fachkräfte in <strong>zwei einfachen Schritten</strong> angepasst:
+        </p>
+        <div class="grid-2">
+          <div class="field-box">
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--primary);letter-spacing:0.04em;">Baustein 1</span>
+            <strong style="font-size:15px;margin:4px 0;">Feste Stufenerhöhung (bis 2029)</strong>
+            <p class="meta-note" style="margin:0;font-size:13px;">
+              Auf das bisherige Honorar wird zuerst der vereinbarte Euro-Betrag aus der Tabelle addiert (meist <strong>+3,00 €</strong>, beim Facharzt im Jahr 2029 <strong>+2,00 €</strong>, ab 2030 <strong>0,00 €</strong>).
+            </p>
+          </div>
+          <div class="field-box">
+            <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--primary);letter-spacing:0.04em;">Baustein 2</span>
+            <strong style="font-size:15px;margin:4px 0;">Inflationsausgleich (Statbel-Index)</strong>
+            <p class="meta-note" style="margin:0;font-size:13px;">
+              Diese Zwischensumme wird an den belgischen <strong>Gesundheitsindex (Basis 2013)</strong> angepasst: neuer Dezember-Index geteilt durch alten Dezember-Index.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="font-size:17px;margin-bottom:14px;">Schritt-für-Schritt: Was muss ich Ende Dezember tun?</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Wann? Ab dem 29./30. Dezember (oder Anfang Januar)</strong>
+              <p class="card-desc">Statbel veröffentlicht den offiziellen Dezember-Index immer am <strong>vorletzten Werktag im Dezember</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Statbel öffnen und Monat auswählen</strong>
+              <p class="card-desc">
+                Öffnen Sie <a href="https://statbel.fgov.be/fr/themes/prix-la-consommation/index-search" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">statbel.fgov.be (Index search)</a>, wählen Sie z. B. <strong>Dezember 2026</strong> und klicken Sie auf „Voir les indices“.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Die richtige Zahl ablesen (wichtig!)</strong>
+              <p class="card-desc">
+                Suchen Sie die Zeile <strong>„Indice santé“ / „Gesundheitsindex“</strong> in der Spalte <strong>„Base 2013 = 100“</strong> (eine Zahl über 135, z. B. <code class="mono">142,90</code>).
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div>
+              <strong>Zahl im Rechner eintragen, speichern &amp; drucken</strong>
+              <p class="card-desc">
+                Tragen Sie die Zahl im Reiter <strong>„1. Jahres-Rechner“</strong> bei „Neuer Index“ ein. Das Tool berechnet sofort alle neuen Honorare ab 1. Januar. Über <strong>„Drucken / PDF“</strong> oder <strong>„CSV-Export“</strong> können Sie das Ergebnis direkt für die Buchhaltung ablegen.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:10px;">Achtung: 3 häufige Fehler bei Statbel vermeiden</h2>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);">
+          <li>
+            <strong style="color:var(--text);">Basis 2013 statt Basis 2025 nehmen:</strong> Seit 2026 zeigt Statbel zusätzlich die neue „Base 2025 = 100“ an (Werte um 105). Achten Sie darauf, immer beide Zahlen aus <strong>Base 2013 = 100</strong> (Werte über 135) zu verwenden – niemals mischen!
+          </li>
+          <li>
+            <strong style="color:var(--text);">Gesundheitsindex statt Verbraucherpreisindex (IPC):</strong> Immer den <em>Indice santé / Gesundheitsindex</em> ablesen, nicht den allgemeinen Verbraucherpreisindex.
+          </li>
+          <li>
+            <strong style="color:var(--text);">Normaler statt abgeflachter Index:</strong> Nicht den <em>Indice lissé / abgeflachten Index</em> nehmen, sondern den normalen monatlichen Gesundheitsindex.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:10px;">Rechenbeispiel zum Nachvollziehen (Facharzt 2027)</h2>
+        <div class="example-box mono">
+          <div>1. Aktuelles Honorar 2026:        <strong>97,00 €</strong></div>
+          <div>2. + Stufenerhöhung 2026 → 2027:  <strong>+ 3,00 €</strong> (laut Tabelle: 92 → 95 €)</div>
+          <div>3. = Zwischensumme:               <strong>100,00 €</strong></div>
+          <div>4. × Indexfaktor (Beispiel):      <strong>100,00 € × (142,90 ÷ 136,69)</strong></div>
+          <div>5. = Neues Honorar ab 01.01.2027: <strong style="color:var(--primary);">104,54 € / Std.</strong> (+4,54 %)</div>
+        </div>
+        <p class="meta-note" style="margin-top:10px;">
+          Offizielle Statbel-Referenzwerte (Gesundheitsindex Basis 2013 = 100): <strong>Dezember 2024 = 133,73</strong> · <strong>Dezember 2025 = 136,69</strong> (+2,21 %) · <strong>November 2026 = 142,90</strong>.
+        </p>
+      </div>
+
+    </section>
+
+    <footer class="no-print">
+      Kaleido Ostbelgien · Honorar- &amp; Indexrechner · Alle Berechnungen erfolgen direkt im Browser (keine Datenübertragung an Dritte).
+    </footer>
+
+  </div>
+
+  <script>
+    const BASE_SCHEDULE = {
+      facharzt: {
+        id: 'facharzt',
+        name: 'Facharzt',
+        base: { 2024: 86, 2025: 89, 2026: 92, 2027: 95, 2028: 98, 2029: 100 }
+      },
+      allgemein: {
+        id: 'allgemein',
+        name: 'Allgemeinmediziner',
+        base: { 2024: 80, 2025: 83, 2026: 86, 2027: 89, 2028: 92, 2029: 95 }
+      },
+      orthoptist: {
+        id: 'orthoptist',
+        name: 'Orthoptist / Optometrist',
+        base: { 2024: 70, 2025: 73, 2026: 76, 2027: 79, 2028: 82, 2029: 85 }
+      }
+    };
+
+    const KNOWN_DEC_INDEX = { 2024: 133.73, 2025: 136.69 };
+    const PREVIEW_NOV_2026 = 142.90;
+    const STORAGE_KEY = 'kaleido_honorar_indexrechner_v1';
+
+    let state = {
+      targetYear: 2027,
+      mode: 'statbel',
+      rounding: 0.01,
+      idxPrev: 136.69,
+      idxCurr: 142.90,
+      directPct: 4.54,
+      prevFees: { facharzt: 97.00, allgemein: 91.00, orthoptist: 81.00 },
+      history: []
+    };
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...state,
+            ...parsed,
+            prevFees: { ...state.prevFees, ...(parsed.prevFees || {}) },
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      }
+    } catch (e) {}
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getStepIncrease(roleId, targetYear) {
+      const role = BASE_SCHEDULE[roleId];
+      if (!role) return 0;
+      const prevYear = targetYear - 1;
+      if (role.base[targetYear] !== undefined && role.base[prevYear] !== undefined) {
+        return role.base[targetYear] - role.base[prevYear];
+      }
+      return 0;
+    }
+
+    function roundAmount(val, step) {
+      return Math.round(val / step) * step;
+    }
+
+    function fmtNum(val, digits = 2) {
+      return val.toLocaleString('de-BE', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+
+    function fmtEur(val) {
+      return fmtNum(val, 2) + ' €';
+    }
+
+    function fmtPct(val) {
+      return (val >= 0 ? '+' : '') + fmtNum(val, 2) + ' %';
+    }
+
+    function getFactor() {
+      if (state.mode === 'percent') {
+        return 1 + (isFinite(state.directPct) ? state.directPct : 0) / 100;
+      }
+      const p = parseFloat(state.idxPrev);
+      const c = parseFloat(state.idxCurr);
+      if (!isFinite(p) || !isFinite(c) || p <= 0) return 1;
+      return c / p;
+    }
+
+    function computeResults(year, prevFeesObj, factor, rounding) {
+      return Object.values(BASE_SCHEDULE).map(role => {
+        const prev = isFinite(prevFeesObj[role.id]) ? prevFeesObj[role.id] : 0;
+        const step = getStepIncrease(role.id, year);
+        const subtotal = prev + step;
+        const rawNew = subtotal * factor;
+        const finalFee = roundAmount(rawNew, rounding);
+        const indexDelta = finalFee - subtotal;
+        return { id: role.id, name: role.name, prev, step, subtotal, rawNew, finalFee, indexDelta };
+      });
+    }
+
+    const elTargetYear = document.getElementById('target-year');
+    const elIdxPrev = document.getElementById('idx-prev');
+    const elIdxCurr = document.getElementById('idx-curr');
+    const elDirectPct = document.getElementById('direct-pct');
+    const elRounding = document.getElementById('rounding-mode');
+    const elCalcTbody = document.getElementById('calc-tbody');
+    const elBreakdown = document.getElementById('breakdown-list');
+    const elSimTbody = document.getElementById('sim-tbody');
+    const elSimInflation = document.getElementById('sim-inflation');
+    const elSimInflationVal = document.getElementById('sim-inflation-val');
+    const elHistoryContainer = document.getElementById('history-container');
+    const elSaveToast = document.getElementById('save-toast');
+
+    function syncInputsFromState() {
+      elTargetYear.value = String(state.targetYear);
+      elIdxPrev.value = state.idxPrev;
+      elIdxCurr.value = state.idxCurr;
+      elDirectPct.value = state.directPct;
+      elRounding.value = String(state.rounding);
+
+      const isStatbel = state.mode === 'statbel';
+      document.getElementById('statbel-inputs-old').classList.toggle('hidden', !isStatbel);
+      document.getElementById('statbel-inputs-new').classList.toggle('hidden', !isStatbel);
+      document.getElementById('percent-input-wrap').classList.toggle('hidden', isStatbel);
+
+      document.getElementById('mode-statbel').classList.toggle('active', isStatbel);
+      document.getElementById('mode-percent').classList.toggle('active', !isStatbel);
+    }
+
+    function renderCalculator() {
+      const year = state.targetYear;
+      const prevYear = year - 1;
+      const prevPrevYear = year - 2;
+      const factor = getFactor();
+      const pct = (factor - 1) * 100;
+
+      document.getElementById('lbl-idx-prev').textContent = `Dezember ${prevPrevYear}`;
+      document.getElementById('lbl-idx-curr').textContent = `Dezember ${prevYear}`;
+      document.getElementById('lbl-calc-title').textContent = `ab 01.01.${year}`;
+      document.getElementById('lbl-prev-year-text').textContent = String(prevYear);
+      document.querySelectorAll('.prev-year-span').forEach(el => el.textContent = String(prevYear));
+      document.querySelectorAll('.target-year-span').forEach(el => el.textContent = String(year));
+      document.getElementById('th-pct').textContent = fmtPct(pct);
+
+      const hintEl = document.getElementById('idx-curr-hint');
+      hintEl.textContent = (year === 2027 && Math.abs(state.idxCurr - PREVIEW_NOV_2026) < 0.001)
+        ? 'Vorschau: Nov. 2026 (142,90) – Ende Dez. aktualisieren'
+        : `Gesundheitsindex Basis 2013 (Dez. ${prevYear})`;
+
+      document.getElementById('dec2026-banner').classList.toggle('hidden', year !== 2027);
+
+      document.getElementById('kpi-pct').textContent = fmtPct(pct);
+      document.getElementById('kpi-factor').textContent = `Faktor: × ${fmtNum(factor, 6)}`;
+      document.getElementById('kpi-formula-mini').textContent =
+        state.mode === 'statbel'
+          ? `${fmtNum(state.idxCurr, 2)} ÷ ${fmtNum(state.idxPrev, 2)}`
+          : `Direkte Eingabe (${fmtPct(pct)})`;
+
+      const rows = computeResults(year, state.prevFees, factor, state.rounding);
+      elCalcTbody.innerHTML = '';
+      elBreakdown.innerHTML = '';
+
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-weight:700;">${r.name}</td>
+          <td>
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <input type="number" step="0.01" min="0" value="${r.prev.toFixed(2)}" data-role="${r.id}"
+                aria-label="Aktuelles Honorar ${r.name} ${prevYear}" class="fee-input mono" />
+              <span class="meta-note">€</span>
+            </div>
+          </td>
+          <td class="num mono">+${fmtEur(r.step)}</td>
+          <td class="num mono" style="font-weight:600;">${fmtEur(r.subtotal)}</td>
+          <td class="num mono meta-note">${r.indexDelta >= 0 ? '+' : ''}${fmtEur(r.indexDelta)}</td>
+          <td class="num mono result-cell">${fmtEur(r.finalFee)}</td>
+        `;
+        elCalcTbody.appendChild(tr);
+
+        const line = document.createElement('div');
+        const idxExpr = state.mode === 'statbel'
+          ? `× (${fmtNum(state.idxCurr, 2)} ÷ ${fmtNum(state.idxPrev, 2)})`
+          : `× ${fmtNum(factor, 6)}`;
+        line.innerHTML = `<strong>${r.name}:</strong> (${fmtEur(r.prev)} + ${fmtEur(r.step)}) = ${fmtEur(r.subtotal)} ${idxExpr} = ${fmtNum(r.rawNew, 4)} € → <strong>${fmtEur(r.finalFee)}</strong>`;
+        elBreakdown.appendChild(line);
+      });
+
+      elCalcTbody.querySelectorAll('.fee-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const roleId = e.target.getAttribute('data-role');
+          const val = parseFloat(e.target.value);
+          state.prevFees[roleId] = isFinite(val) ? val : 0;
+          persistState();
+          updateRowOutputsOnly();
+          renderSimulation();
+        });
+      });
+
+      renderSimulation();
+      renderHistory();
+    }
+
+    function updateRowOutputsOnly() {
+      const year = state.targetYear;
+      const factor = getFactor();
+      const rows = computeResults(year, state.prevFees, factor, state.rounding);
+      const trs = elCalcTbody.querySelectorAll('tr');
+      elBreakdown.innerHTML = '';
+
+      rows.forEach((r, i) => {
+        const tr = trs[i];
+        if (!tr) return;
+        const tds = tr.querySelectorAll('td');
+        tds[2].textContent = `+${fmtEur(r.step)}`;
+        tds[3].textContent = fmtEur(r.subtotal);
+        tds[4].textContent = `${r.indexDelta >= 0 ? '+' : ''}${fmtEur(r.indexDelta)}`;
+        tds[5].textContent = fmtEur(r.finalFee);
+
+        const line = document.createElement('div');
+        const idxExpr = state.mode === 'statbel'
+          ? `× (${fmtNum(state.idxCurr, 2)} ÷ ${fmtNum(state.idxPrev, 2)})`
+          : `× ${fmtNum(factor, 6)}`;
+        line.innerHTML = `<strong>${r.name}:</strong> (${fmtEur(r.prev)} + ${fmtEur(r.step)}) = ${fmtEur(r.subtotal)} ${idxExpr} = ${fmtNum(r.rawNew, 4)} € → <strong>${fmtEur(r.finalFee)}</strong>`;
+        elBreakdown.appendChild(line);
+      });
+    }
+
+    function renderSimulation() {
+      const simPct = parseFloat(elSimInflation.value);
+      elSimInflationVal.textContent = fmtNum(simPct, 1) + ' %';
+      const startYear = state.targetYear;
+      let runningFees = { ...state.prevFees };
+      elSimTbody.innerHTML = '';
+
+      for (let i = 0; i < 4; i++) {
+        const y = startYear + i;
+        const factor = i === 0 ? getFactor() : (1 + simPct / 100);
+        const pct = (factor - 1) * 100;
+        const res = computeResults(y, runningFees, factor, state.rounding);
+        const map = {};
+        res.forEach(r => { map[r.id] = r.finalFee; });
+        runningFees = map;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-family:inherit;font-weight:700;">
+            ab 01.01.${y} <span class="meta-note" style="font-weight:400;">(${i === 0 ? 'aktuell' : 'Prognose'})</span>
+          </td>
+          <td class="num meta-note">${fmtPct(pct)}</td>
+          <td class="num" style="font-weight:700;">${fmtEur(map.facharzt)}</td>
+          <td class="num" style="font-weight:700;">${fmtEur(map.allgemein)}</td>
+          <td class="num" style="font-weight:700;">${fmtEur(map.orthoptist)}</td>
+        `;
+        elSimTbody.appendChild(tr);
+      }
+    }
+
+    function renderHistory() {
+      if (!state.history.length) {
+        elHistoryContainer.innerHTML = `
+          <p class="meta-note" style="padding:8px 0;">
+            Noch keine Jahresabschlüsse gespeichert. Klicken Sie im Reiter „1. Jahres-Rechner“ auf <strong>„Jahr speichern &amp; übernehmen“</strong>.
+          </p>`;
+        return;
+      }
+
+      const sorted = [...state.history].sort((a, b) => b.year - a.year);
+      let html = `
+        <table class="mono">
+          <thead>
+            <tr>
+              <th style="font-family:inherit;">Gültig ab</th>
+              <th class="num">Statbel-Index</th>
+              <th class="num">Indexierung</th>
+              <th class="num">Facharzt</th>
+              <th class="num">Allgemeinmed.</th>
+              <th class="num">Orthoptist/Opt.</th>
+              <th class="num no-print">Aktion</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      sorted.forEach(item => {
+        const idxLabel = item.mode === 'statbel'
+          ? `${fmtNum(item.idxPrev, 2)} → ${fmtNum(item.idxCurr, 2)}`
+          : 'Direkt %';
+        html += `
+          <tr>
+            <td style="font-family:inherit;font-weight:700;">01.01.${item.year}</td>
+            <td class="num meta-note">${idxLabel}</td>
+            <td class="num">${fmtPct(item.pct)}</td>
+            <td class="num" style="font-weight:700;">${fmtEur(item.fees.facharzt)}</td>
+            <td class="num" style="font-weight:700;">${fmtEur(item.fees.allgemein)}</td>
+            <td class="num" style="font-weight:700;">${fmtEur(item.fees.orthoptist)}</td>
+            <td class="num no-print">
+              <button type="button" data-del-year="${item.year}" class="text-danger del-hist-btn">Entfernen</button>
+            </td>
+          </tr>
+        `;
+      });
+      html += '</tbody></table>';
+      elHistoryContainer.innerHTML = html;
+
+      elHistoryContainer.querySelectorAll('.del-hist-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const y = parseInt(btn.getAttribute('data-del-year'), 10);
+          state.history = state.history.filter(h => h.year !== y);
+          persistState();
+          renderHistory();
+        });
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.getAttribute('data-tab') === target;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('active', active);
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== `panel-${target}`);
+        });
+      });
+    });
+
+    elTargetYear.addEventListener('change', () => {
+      const y = parseInt(elTargetYear.value, 10);
+      state.targetYear = y;
+      const prevEntry = state.history.find(h => h.year === y - 1);
+      if (prevEntry) {
+        state.prevFees = { ...prevEntry.fees };
+        if (prevEntry.idxCurr) state.idxPrev = prevEntry.idxCurr;
+      } else if (KNOWN_DEC_INDEX[y - 2]) {
+        state.idxPrev = KNOWN_DEC_INDEX[y - 2];
+      }
+      persistState();
+      syncInputsFromState();
+      renderCalculator();
+    });
+
+    document.getElementById('mode-statbel').addEventListener('click', () => {
+      state.mode = 'statbel';
+      persistState();
+      syncInputsFromState();
+      renderCalculator();
+    });
+
+    document.getElementById('mode-percent').addEventListener('click', () => {
+      state.mode = 'percent';
+      state.directPct = Number(((getFactor() - 1) * 100).toFixed(2));
+      persistState();
+      syncInputsFromState();
+      renderCalculator();
+    });
+
+    elIdxPrev.addEventListener('input', () => {
+      const v = parseFloat(elIdxPrev.value);
+      if (isFinite(v) && v > 0) { state.idxPrev = v; persistState(); renderCalculator(); }
+    });
+
+    elIdxCurr.addEventListener('input', () => {
+      const v = parseFloat(elIdxCurr.value);
+      if (isFinite(v) && v > 0) { state.idxCurr = v; persistState(); renderCalculator(); }
+    });
+
+    elDirectPct.addEventListener('input', () => {
+      const v = parseFloat(elDirectPct.value);
+      state.directPct = isFinite(v) ? v : 0;
+      persistState();
+      renderCalculator();
+    });
+
+    elRounding.addEventListener('change', () => {
+      state.rounding = parseFloat(elRounding.value);
+      persistState();
+      renderCalculator();
+    });
+
+    elSimInflation.addEventListener('input', renderSimulation);
+
+    document.getElementById('btn-load-base').addEventListener('click', () => {
+      const prevYear = state.targetYear - 1;
+      Object.values(BASE_SCHEDULE).forEach(role => {
+        state.prevFees[role.id] = role.base[prevYear] !== undefined ? role.base[prevYear] : role.base[2029];
+      });
+      persistState();
+      renderCalculator();
+    });
+
+    document.getElementById('btn-save-year').addEventListener('click', () => {
+      const year = state.targetYear;
+      const factor = getFactor();
+      const pct = (factor - 1) * 100;
+      const res = computeResults(year, state.prevFees, factor, state.rounding);
+      const feesObj = {};
+      res.forEach(r => { feesObj[r.id] = r.finalFee; });
+
+      state.history = state.history.filter(h => h.year !== year);
+      state.history.push({
+        year, mode: state.mode, idxPrev: state.idxPrev, idxCurr: state.idxCurr,
+        pct, fees: feesObj, savedAt: new Date().toISOString()
+      });
+
+      if (year < 2032) {
+        state.targetYear = year + 1;
+        state.prevFees = { ...feesObj };
+        if (state.mode === 'statbel') state.idxPrev = state.idxCurr;
+      }
+
+      persistState();
+      syncInputsFromState();
+      renderCalculator();
+
+      elSaveToast.textContent = `Gespeichert! Die Honorare ab 01.01.${year} wurden im Verlauf abgelegt und als Ausgangswerte für ${state.targetYear} übernommen.`;
+      elSaveToast.classList.remove('hidden');
+      setTimeout(() => elSaveToast.classList.add('hidden'), 6000);
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    document.getElementById('btn-csv').addEventListener('click', () => {
+      const year = state.targetYear;
+      const prevYear = year - 1;
+      const factor = getFactor();
+      const pct = (factor - 1) * 100;
+      const rows = computeResults(year, state.prevFees, factor, state.rounding);
+
+      const header = ['Berufsgruppe', `Honorar ${prevYear} (EUR)`, 'Stufenerhoehung (EUR)', 'Zwischensumme (EUR)', 'Indexierung (%)', 'Indexierung (EUR)', `Neues Honorar ab 01.01.${year} (EUR)`];
+      const csvLines = [header.join(';')];
+      rows.forEach(r => {
+        csvLines.push([
+          r.name, fmtNum(r.prev), fmtNum(r.step), fmtNum(r.subtotal),
+          fmtNum(pct), fmtNum(r.indexDelta), fmtNum(r.finalFee)
+        ].join(';'));
+      });
+
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Kaleido_Honorare_${year}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Kaleido_Honorar_Verlauf_Backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed && parsed.prevFees) {
+            state = { ...state, ...parsed };
+            persistState();
+            syncInputsFromState();
+            renderCalculator();
+          }
+        } catch (err) { alert('Die Datei konnte nicht gelesen werden.'); }
+      };
+      reader.readAsText(file);
+    });
+
+    syncInputsFromState();
+    renderCalculator();
+  </script>
+</body>
+</html>
